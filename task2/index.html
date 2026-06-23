@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LUXE — Premium fashion and lifestyle products. Discover curated collections of handbags, sneakers, watches, and more." />
+  <meta name="keywords" content="luxury fashion, premium accessories, e-commerce, handbags, sneakers, watches" />
+  <meta name="author" content="LUXE Store" />
+  <title>LUXE — Premium Fashion & Lifestyle</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css?v=20260623" />
+</head>
+<body>
+
+  <!-- ===========================
+       ANNOUNCEMENT BAR
+  ============================ -->
+  <div id="announcement-bar" class="announcement-bar">
+    <div class="container text-center py-2">
+      <span class="announcement-text">
+        <i class="bi bi-star-fill me-2"></i>
+        Free worldwide shipping on orders over $150 &nbsp;|&nbsp; Use code <strong>LUXE20</strong> for 20% off your first order
+        <i class="bi bi-star-fill ms-2"></i>
+      </span>
+    </div>
+    <button id="close-announcement" class="announcement-close" aria-label="Close announcement">
+      <i class="bi bi-x"></i>
+    </button>
+  </div>
+
+  <!-- ===========================
+       NAVBAR
+  ============================ -->
+  <nav class="navbar navbar-expand-lg sticky-top" id="main-navbar">
+    <div class="container">
+      <!-- Logo -->
+      <a class="navbar-brand luxe-logo" href="#home">
+        LUXE
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse"
+        data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#featured">Collection</a></li>
+          <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="#newsletter">Contact</a></li>
+        </ul>
+
+        <!-- Nav Actions -->
+        <div class="nav-actions d-flex align-items-center gap-3 mt-3 mt-lg-0">
+          <!-- Theme Toggle -->
+          <button id="theme-toggle" class="btn-icon" aria-label="Toggle dark/light mode" title="Toggle theme">
+            <i class="bi bi-moon-stars-fill" id="theme-icon"></i>
+          </button>
+          <!-- Search -->
+          <button class="btn-icon" id="search-toggle" aria-label="Search" title="Search">
+            <i class="bi bi-search"></i>
+          </button>
+          <!-- Wishlist -->
+          <button class="btn-icon position-relative" aria-label="Wishlist" title="Wishlist">
+            <i class="bi bi-heart"></i>
+          </button>
+          <!-- Cart -->
+          <button class="btn-icon position-relative" id="cart-btn" aria-label="Cart" title="Shopping Cart">
+            <i class="bi bi-bag"></i>
+            <span class="cart-badge" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===========================
+       SEARCH OVERLAY
+  ============================ -->
+  <div id="search-overlay" class="search-overlay" role="search" aria-hidden="true">
+    <div class="search-overlay-inner">
+      <button id="search-close" class="search-close-btn" aria-label="Close search">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <div class="container">
+        <p class="search-label">What are you looking for?</p>
+        <div class="search-input-wrap">
+          <input type="text" id="search-input" class="search-input" placeholder="Search products..." aria-label="Search products" />
+          <button class="search-submit-btn" aria-label="Submit search"><i class="bi bi-arrow-right"></i></button>
+        </div>
+        <div class="search-suggestions mt-4">
+          <span class="suggestion-label">Popular:</span>
+          <button class="suggestion-tag" onclick="fillSearch('Handbags')">Handbags</button>
+          <button class="suggestion-tag" onclick="fillSearch('Watches')">Watches</button>
+          <button class="suggestion-tag" onclick="fillSearch('Sneakers')">Sneakers</button>
+          <button class="suggestion-tag" onclick="fillSearch('Scarves')">Scarves</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===========================
+       HERO SECTION
+  ============================ -->
+  <section id="home" class="hero-section">
+    <div class="hero-bg">
+      <img src="assets/images/hero_banner.png" alt="LUXE Collection Hero Banner" class="hero-img" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="row min-vh-100 align-items-center">
+        <div class="col-lg-7 col-xl-6">
+          <span class="hero-eyebrow">New Collection 2026</span>
+          <h1 class="hero-title">Crafted for the<br/><span class="gradient-text">Extraordinary</span></h1>
+          <p class="hero-subtitle">Discover premium fashion and lifestyle products curated for those who appreciate true craftsmanship and timeless elegance.</p>
+          <div class="hero-cta d-flex flex-wrap gap-3 mt-4">
+            <a href="#featured" class="btn btn-luxe-primary">
+              Shop Collection <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+            <a href="#categories" class="btn btn-luxe-outline">
+              Explore More
+            </a>
+          </div>
+          <div class="hero-stats d-flex gap-5 mt-5">
+            <div class="stat-item">
+              <span class="stat-number" data-target="12000">0</span><span class="stat-plus">+</span>
+              <span class="stat-label">Happy Clients</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" data-target="850">0</span><span class="stat-plus">+</span>
+              <span class="stat-label">Products</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" data-target="48">0</span><span class="stat-plus"></span>
+              <span class="stat-label">Countries</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       MARQUEE STRIP
+  ============================ -->
+  <div class="marquee-section">
+    <div class="marquee-track">
+      <span>Premium Quality</span><span class="marquee-dot">✦</span>
+      <span>Free Shipping</span><span class="marquee-dot">✦</span>
+      <span>30-Day Returns</span><span class="marquee-dot">✦</span>
+      <span>Authentic Products</span><span class="marquee-dot">✦</span>
+      <span>Secure Checkout</span><span class="marquee-dot">✦</span>
+      <span>Premium Quality</span><span class="marquee-dot">✦</span>
+      <span>Free Shipping</span><span class="marquee-dot">✦</span>
+      <span>30-Day Returns</span><span class="marquee-dot">✦</span>
+      <span>Authentic Products</span><span class="marquee-dot">✦</span>
+      <span>Secure Checkout</span><span class="marquee-dot">✦</span>
+      <span>Premium Quality</span><span class="marquee-dot">✦</span>
+      <span>Free Shipping</span><span class="marquee-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ===========================
+       FEATURED PRODUCTS
+  ============================ -->
+  <section id="featured" class="section-padding">
+    <div class="container">
+      <!-- Section Header -->
+      <div class="section-header text-center mb-5">
+        <span class="section-eyebrow">Featured Collection</span>
+        <h2 class="section-title">Bestselling Products</h2>
+        <p class="section-subtitle">Handpicked items loved by our community of style-conscious customers worldwide.</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs d-flex justify-content-center gap-2 mb-5 flex-wrap" id="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="bags">Handbags</button>
+        <button class="filter-btn" data-filter="shoes">Footwear</button>
+        <button class="filter-btn" data-filter="watches">Watches</button>
+        <button class="filter-btn" data-filter="accessories">Accessories</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="row g-4" id="products-grid">
+
+        <!-- Product 1 -->
+        <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="bags">
+          <div class="product-card" id="product-1">
+            <div class="product-image-wrap">
+              <img src="assets/images/product1.png" alt="Premium Leather Handbag" class="product-img" loading="lazy" />
+              <div class="product-overlay">
+                <button class="overlay-btn" onclick="addToCart(1, 'Leather Tote Bag', 249)" aria-label="Add to cart">
+                  <i class="bi bi-bag-plus"></i> Add to Cart
+                </button>
+                <button class="overlay-btn-icon" aria-label="Add to wishlist">
+                  <i class="bi bi-heart"></i>
+                </button>
+                <button class="overlay-btn-icon" aria-label="Quick view" onclick="openQuickView(1)">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <span class="product-badge badge-bestseller">Bestseller</span>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Handbags</span>
+              <h3 class="product-name">Leather Tote Bag</h3>
+              <div class="product-rating">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-half"></i>
+                <span class="rating-count">(128)</span>
+              </div>
+              <div class="product-price-row">
+                <span class="product-price">$249.00</span>
+                <span class="product-price-old">$320.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="shoes">
+          <div class="product-card" id="product-2">
+            <div class="product-image-wrap">
+              <img src="assets/images/product2.png" alt="Premium Minimalist Sneakers" class="product-img" loading="lazy" />
+              <div class="product-overlay">
+                <button class="overlay-btn" onclick="addToCart(2, 'Minimalist Sneakers', 189)" aria-label="Add to cart">
+                  <i class="bi bi-bag-plus"></i> Add to Cart
+                </button>
+                <button class="overlay-btn-icon" aria-label="Add to wishlist">
+                  <i class="bi bi-heart"></i>
+                </button>
+                <button class="overlay-btn-icon" aria-label="Quick view" onclick="openQuickView(2)">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <span class="product-badge badge-new">New</span>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Footwear</span>
+              <h3 class="product-name">Minimalist Sneakers</h3>
+              <div class="product-rating">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <span class="rating-count">(95)</span>
+              </div>
+              <div class="product-price-row">
+                <span class="product-price">$189.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="watches">
+          <div class="product-card" id="product-3">
+            <div class="product-image-wrap">
+              <img src="assets/images/product3.png" alt="Luxury Gold Watch" class="product-img" loading="lazy" />
+              <div class="product-overlay">
+                <button class="overlay-btn" onclick="addToCart(3, 'Prestige Timepiece', 599)" aria-label="Add to cart">
+                  <i class="bi bi-bag-plus"></i> Add to Cart
+                </button>
+                <button class="overlay-btn-icon" aria-label="Add to wishlist">
+                  <i class="bi bi-heart"></i>
+                </button>
+                <button class="overlay-btn-icon" aria-label="Quick view" onclick="openQuickView(3)">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              <span class="product-badge badge-sale">-25%</span>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Watches</span>
+              <h3 class="product-name">Prestige Timepiece</h3>
+              <div class="product-rating">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-half"></i>
+                <span class="rating-count">(74)</span>
+              </div>
+              <div class="product-price-row">
+                <span class="product-price">$599.00</span>
+                <span class="product-price-old">$799.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="col-12 col-sm-6 col-lg-3 product-item" data-category="accessories">
+          <div class="product-card" id="product-4">
+            <div class="product-image-wrap">
+              <img src="assets/images/product4.png" alt="Silk Emerald Scarf" class="product-img" loading="lazy" />
+              <div class="product-overlay">
+                <button class="overlay-btn" onclick="addToCart(4, 'Silk Emerald Scarf', 129)" aria-label="Add to cart">
+                  <i class="bi bi-bag-plus"></i> Add to Cart
+                </button>
+                <button class="overlay-btn-icon" aria-label="Add to wishlist">
+                  <i class="bi bi-heart"></i>
+                </button>
+                <button class="overlay-btn-icon" aria-label="Quick view" onclick="openQuickView(4)">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+            <div class="product-info">
+              <span class="product-category">Accessories</span>
+              <h3 class="product-name">Silk Emerald Scarf</h3>
+              <div class="product-rating">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                <i class="bi bi-star-fill"></i>
+                <span class="rating-count">(212)</span>
+              </div>
+              <div class="product-price-row">
+                <span class="product-price">$129.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /products-grid -->
+
+      <div class="text-center mt-5">
+        <a href="#" class="btn btn-luxe-outline btn-lg">View All Products <i class="bi bi-arrow-right ms-2"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       PROMO BANNER
+  ============================ -->
+  <section class="promo-section">
+    <div class="container">
+      <div class="promo-inner">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <span class="promo-eyebrow">Limited Time Offer</span>
+            <h2 class="promo-title">Summer Sale — Up to 40% Off</h2>
+            <p class="promo-desc">Don't miss our biggest sale of the year. Explore hundreds of curated items at unbeatable prices.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+            <div class="promo-countdown" id="countdown">
+              <div class="countdown-item">
+                <span class="countdown-num" id="cd-hours">00</span>
+                <span class="countdown-label">Hours</span>
+              </div>
+              <span class="countdown-sep">:</span>
+              <div class="countdown-item">
+                <span class="countdown-num" id="cd-minutes">00</span>
+                <span class="countdown-label">Minutes</span>
+              </div>
+              <span class="countdown-sep">:</span>
+              <div class="countdown-item">
+                <span class="countdown-num" id="cd-seconds">00</span>
+                <span class="countdown-label">Seconds</span>
+              </div>
+            </div>
+            <a href="#featured" class="btn btn-luxe-gold mt-3">Shop the Sale</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       CATEGORIES
+  ============================ -->
+  <section id="categories" class="section-padding">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <span class="section-eyebrow">Browse By Category</span>
+        <h2 class="section-title">Shop by Style</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="category-card" style="--cat-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+            <div class="category-icon"><i class="bi bi-bag-heart"></i></div>
+            <h3 class="category-name">Handbags</h3>
+            <span class="category-count">124 Products</span>
+            <a href="#" class="category-link stretched-link" aria-label="Browse Handbags"></a>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="category-card" style="--cat-bg: linear-gradient(135deg, #2d1b69 0%, #11998e 100%);">
+            <div class="category-icon"><i class="bi bi-watch"></i></div>
+            <h3 class="category-name">Timepieces</h3>
+            <span class="category-count">87 Products</span>
+            <a href="#" class="category-link stretched-link" aria-label="Browse Watches"></a>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="category-card" style="--cat-bg: linear-gradient(135deg, #654ea3 0%, #eaafc8 100%);">
+            <div class="category-icon"><i class="bi bi-gem"></i></div>
+            <h3 class="category-name">Jewellery</h3>
+            <span class="category-count">215 Products</span>
+            <a href="#" class="category-link stretched-link" aria-label="Browse Jewellery"></a>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-6">
+          <div class="category-card" style="--cat-bg: linear-gradient(135deg, #093637 0%, #c6ea8d 100%);">
+            <div class="category-icon"><i class="bi bi-shoe-2"></i></div>
+            <h3 class="category-name">Footwear</h3>
+            <span class="category-count">163 Products</span>
+            <a href="#" class="category-link stretched-link" aria-label="Browse Footwear"></a>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="category-card" style="--cat-bg: linear-gradient(135deg, #373B44 0%, #4286f4 100%);">
+            <div class="category-icon"><i class="bi bi-sunglasses"></i></div>
+            <h3 class="category-name">Accessories</h3>
+            <span class="category-count">342 Products</span>
+            <a href="#" class="category-link stretched-link" aria-label="Browse Accessories"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       WHY CHOOSE US (Features)
+  ============================ -->
+  <section class="features-section section-padding">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <span class="section-eyebrow">The LUXE Promise</span>
+        <h2 class="section-title">Why Shop With Us</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon-wrap"><i class="bi bi-truck feature-icon"></i></div>
+            <h4 class="feature-title">Free Shipping</h4>
+            <p class="feature-desc">Complimentary worldwide shipping on all orders above $150. Delivered to your door in 3-5 business days.</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon-wrap"><i class="bi bi-shield-check feature-icon"></i></div>
+            <h4 class="feature-title">Authenticity Guaranteed</h4>
+            <p class="feature-desc">Every product is verified for authenticity. We partner only with certified luxury brands and artisans.</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon-wrap"><i class="bi bi-arrow-counterclockwise feature-icon"></i></div>
+            <h4 class="feature-title">Easy Returns</h4>
+            <p class="feature-desc">Not satisfied? Return any item within 30 days for a full refund, no questions asked.</p>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3">
+          <div class="feature-card">
+            <div class="feature-icon-wrap"><i class="bi bi-headset feature-icon"></i></div>
+            <h4 class="feature-title">24/7 Support</h4>
+            <p class="feature-desc">Our dedicated concierge team is available around the clock to assist with all your needs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       TESTIMONIALS
+  ============================ -->
+  <section id="testimonials" class="testimonials-section section-padding">
+    <div class="container">
+      <div class="section-header text-center mb-5">
+        <span class="section-eyebrow">Customer Stories</span>
+        <h2 class="section-title">What Our Clients Say</h2>
+      </div>
+      <div class="testimonials-slider" id="testimonials-slider">
+        <div class="testimonials-track" id="testimonials-track">
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <p class="testimonial-text">"I ordered the leather tote bag and was blown away by the quality. The craftsmanship is exceptional and it arrived beautifully packaged. I've received so many compliments!"</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">SA</div>
+              <div>
+                <strong class="author-name">Sophie Anderson</strong>
+                <span class="author-location">New York, USA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <p class="testimonial-text">"The Prestige Timepiece exceeded all my expectations. It looks even more stunning in person. LUXE's customer service was also incredibly helpful when I had a sizing question."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">MR</div>
+              <div>
+                <strong class="author-name">Marcus Reynolds</strong>
+                <span class="author-location">London, UK</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-half"></i>
+            </div>
+            <p class="testimonial-text">"Fast shipping, luxurious packaging, and a product that speaks for itself. LUXE has become my go-to destination for gifts. Absolutely premium experience from start to finish."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">IL</div>
+              <div>
+                <strong class="author-name">Isabelle Laurent</strong>
+                <span class="author-location">Paris, France</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <p class="testimonial-text">"Purchased the silk scarf and sneakers together. Both products are stunning and the return policy gave me confidence to try. LUXE truly delivers on its premium promise."</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">KT</div>
+              <div>
+                <strong class="author-name">Kenji Tanaka</strong>
+                <span class="author-location">Tokyo, Japan</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="testimonial-controls d-flex justify-content-center align-items-center gap-4 mt-4">
+        <button class="slider-btn" id="prev-testimonial" aria-label="Previous testimonial">
+          <i class="bi bi-arrow-left"></i>
+        </button>
+        <div class="slider-dots" id="slider-dots">
+          <span class="dot active" data-index="0"></span>
+          <span class="dot" data-index="1"></span>
+          <span class="dot" data-index="2"></span>
+          <span class="dot" data-index="3"></span>
+        </div>
+        <button class="slider-btn" id="next-testimonial" aria-label="Next testimonial">
+          <i class="bi bi-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       NEWSLETTER SECTION
+  ============================ -->
+  <section id="newsletter" class="newsletter-section section-padding">
+    <div class="container">
+      <div class="newsletter-inner">
+        <div class="row align-items-center">
+          <div class="col-lg-6 mb-4 mb-lg-0">
+            <span class="section-eyebrow">Stay In The Loop</span>
+            <h2 class="newsletter-title">Join the LUXE Circle</h2>
+            <p class="newsletter-desc">Be the first to discover new collections, exclusive offers, and style inspiration delivered directly to your inbox.</p>
+            <ul class="newsletter-perks list-unstyled mt-3">
+              <li><i class="bi bi-check-circle-fill me-2"></i>Early access to new collections</li>
+              <li><i class="bi bi-check-circle-fill me-2"></i>Exclusive member-only discounts</li>
+              <li><i class="bi bi-check-circle-fill me-2"></i>Curated style inspiration</li>
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <form class="newsletter-form" id="newsletter-form" novalidate>
+              <div class="form-group mb-3">
+                <label for="nf-name" class="form-label">Full Name</label>
+                <div class="input-wrapper">
+                  <i class="bi bi-person input-icon"></i>
+                  <input type="text" class="luxe-input" id="nf-name" name="name" placeholder="Your full name" autocomplete="name" />
+                </div>
+                <div class="field-error" id="name-error"></div>
+              </div>
+              <div class="form-group mb-3">
+                <label for="nf-email" class="form-label">Email Address</label>
+                <div class="input-wrapper">
+                  <i class="bi bi-envelope input-icon"></i>
+                  <input type="email" class="luxe-input" id="nf-email" name="email" placeholder="your@email.com" autocomplete="email" />
+                </div>
+                <div class="field-error" id="email-error"></div>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input luxe-check" type="checkbox" id="nf-consent" name="consent" />
+                <label class="form-check-label consent-label" for="nf-consent">
+                  I agree to receive marketing emails from LUXE. I can unsubscribe at any time.
+                </label>
+                <div class="field-error" id="consent-error"></div>
+              </div>
+              <button type="submit" class="btn btn-luxe-primary btn-lg w-100" id="nf-submit">
+                <span class="btn-text">Join LUXE Circle</span>
+                <span class="btn-loader d-none"><i class="bi bi-arrow-repeat spin"></i> Subscribing...</span>
+              </button>
+              <div class="form-success d-none" id="form-success">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Welcome to the LUXE Circle! Check your inbox for a special welcome offer.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       FOOTER
+  ============================ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-5 py-5">
+        <!-- Brand -->
+        <div class="col-12 col-md-6 col-lg-4">
+          <span class="footer-logo">LUXE</span>
+          <p class="footer-about mt-3">Curating premium fashion and lifestyle products for the discerning customer since 2018. Authenticity, quality, and elegance in every item.</p>
+          <div class="footer-social d-flex gap-3 mt-4">
+            <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-link" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-6 col-lg-2">
+          <h5 class="footer-heading">Shop</h5>
+          <ul class="footer-links list-unstyled">
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Bestsellers</a></li>
+            <li><a href="#">Sale</a></li>
+            <li><a href="#">Gift Cards</a></li>
+            <li><a href="#">Lookbook</a></li>
+          </ul>
+        </div>
+
+        <!-- Help -->
+        <div class="col-6 col-lg-2">
+          <h5 class="footer-heading">Help</h5>
+          <ul class="footer-links list-unstyled">
+            <li><a href="#">My Account</a></li>
+            <li><a href="#">Track Order</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Shipping Info</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-12 col-lg-4">
+          <h5 class="footer-heading">Contact Us</h5>
+          <ul class="footer-contact list-unstyled">
+            <li><i class="bi bi-envelope me-2"></i> hello@luxestore.com</li>
+            <li><i class="bi bi-telephone me-2"></i> +91 7681987265</li>
+            <li><i class="bi bi-geo-alt me-2"></i> Sector 32, Chandigarh, India</li>
+          </ul>
+          <div class="payment-methods mt-4">
+            <span class="payment-label">We Accept:</span>
+            <div class="payment-icons d-flex gap-2 mt-2 flex-wrap">
+              <span class="pay-icon"><i class="bi bi-credit-card-2-front"></i> Visa</span>
+              <span class="pay-icon"><i class="bi bi-credit-card-2-front"></i> Mastercard</span>
+              <span class="pay-icon"><i class="bi bi-paypal"></i> PayPal</span>
+              <span class="pay-icon"><i class="bi bi-apple"></i> Pay</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 LUXE Store. All rights reserved. &nbsp;|&nbsp; <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===========================
+       CART SIDEBAR
+  ============================ -->
+  <div class="cart-sidebar" id="cart-sidebar" aria-hidden="true" role="dialog" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <h5 class="cart-title"><i class="bi bi-bag me-2"></i>Your Cart (<span id="cart-item-count">0</span>)</h5>
+      <button class="cart-close" id="cart-close" aria-label="Close cart"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">
+        <i class="bi bi-bag-x cart-empty-icon"></i>
+        <p>Your cart is empty</p>
+        <a href="#featured" class="btn btn-luxe-primary btn-sm" onclick="closeCart()">Start Shopping</a>
+      </div>
+      <div id="cart-items-list"></div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <div class="cart-subtotal">
+        <span>Subtotal:</span>
+        <strong id="cart-total">$0.00</strong>
+      </div>
+      <p class="cart-shipping-note"><i class="bi bi-truck me-1"></i> Free shipping on this order!</p>
+      <button class="btn btn-luxe-primary w-100 mb-2">Proceed to Checkout</button>
+      <button class="btn btn-luxe-outline w-100" onclick="closeCart()">Continue Shopping</button>
+    </div>
+  </div>
+  <div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+  <!-- ===========================
+       QUICK VIEW MODAL
+  ============================ -->
+  <div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content luxe-modal">
+        <button type="button" class="btn-close luxe-modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-body p-0">
+          <div class="row g-0" id="quick-view-content">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999;">
+    <div id="cart-toast" class="toast luxe-toast align-items-center" role="alert" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toast-message">
+          <i class="bi bi-check-circle-fill me-2"></i> Item added to cart!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <i class="bi bi-chevron-up"></i>
+  </button>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="assets/js/main.js?v=20260623"></script>
+</body>
+</html>
